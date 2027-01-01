@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#24143d">
+<title>Our New Chapter ♡</title>
+<style>
+:root{--bg:#160e29;--panel:rgba(255,255,255,.09);--lav:#d8b8ff;--pink:#ffb9d7;--gold:#f7d99a;--white:#fff8ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;background:radial-gradient(circle at 20% 10%,#55316f 0,transparent 35%),radial-gradient(circle at 90% 80%,#42204f 0,transparent 35%),linear-gradient(145deg,#160e29,#24143d 55%,#120d22);color:var(--white);font-family:Georgia,'Times New Roman',serif;overflow-x:hidden}
+button{font:inherit}.screen{display:none;min-height:100svh;padding:76px 18px 34px;align-items:center;justify-content:center;text-align:center;position:relative}.screen.active{display:flex;animation:fade .75s ease both}.content{width:min(760px,100%);margin:auto}.eyebrow{letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font:600 .72rem system-ui}.title{font-size:clamp(2.2rem,8vw,4.8rem);line-height:1.08;margin:16px 0;color:#fff4ff;text-shadow:0 0 28px #d49cff66}.sub{font-size:clamp(1rem,3.6vw,1.3rem);line-height:1.7;color:#f0dffb}.small{font: .88rem/1.6 system-ui;color:#d9c7e8}.btn{border:1px solid #e6c5ff88;background:linear-gradient(135deg,#a66bd0,#7543a1);color:white;border-radius:999px;padding:13px 23px;box-shadow:0 8px 30px #a56bd044;cursor:pointer;margin:8px;transition:.2s}.btn:active{transform:scale(.97)}.btn.ghost{background:#ffffff12}.top-controls{position:fixed;z-index:20;top:12px;right:12px;display:flex;gap:7px}.mini{border:1px solid #e9d3ff55;background:#28163dcc;color:#fff;border-radius:30px;padding:8px 11px;font:12px system-ui;backdrop-filter:blur(10px)}.back{position:fixed;z-index:15;top:14px;left:12px}.stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.spark{position:absolute;color:#f8dfff;opacity:.65;animation:float 7s ease-in-out infinite}@keyframes float{50%{transform:translateY(-22px) rotate(20deg);opacity:1}}@keyframes fade{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#traceCanvas{display:block;width:min(88vw,390px);height:min(88vw,390px);max-height:52svh;margin:18px auto 8px;touch-action:none;border-radius:24px;background:radial-gradient(circle,#ffffff0b,transparent 70%);border:1px solid #ffffff18}
+.trace-note{font: .9rem/1.5 system-ui;color:#e7d5f5}.memory-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:22px;text-align:left}.memory{border:1px solid #ffffff24;background:#ffffff0c;border-radius:18px;padding:9px;overflow:hidden}.memory img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:12px;background:#4a315d}.memory p{font: .88rem/1.5 system-ui;color:#f6eafa;margin:10px 3px 5px}.memory time{font: .72rem system-ui;color:var(--gold);margin-left:3px}.fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+.letter-wrap{max-width:560px;margin:22px auto}.envelope{position:relative;height:220px;max-width:360px;margin:35px auto 20px;background:linear-gradient(145deg,#c79bdc,#8f65b0);border-radius:10px;box-shadow:0 18px 55px #0005;cursor:pointer;perspective:700px}.env-body{position:absolute;inset:0;background:linear-gradient(145deg,#cda6df,#9067b0);clip-path:polygon(0 0,100% 0,100% 100%,0 100%);border-radius:10px}.env-flap{position:absolute;inset:0;background:linear-gradient(145deg,#ead4f5,#ad84c9);clip-path:polygon(0 0,100% 0,50% 62%);transform-origin:top;transition:transform .8s;z-index:4}.envelope.open .env-flap{transform:rotateX(180deg)}.env-letter{position:absolute;left:8%;width:84%;height:85%;bottom:4%;background:#fff6e9;color:#49344c;border-radius:5px;padding:15px;display:flex;align-items:center;justify-content:center;transition:transform 1s;z-index:2;font-size:1.15rem}.envelope.open .env-letter{transform:translateY(-92px)}.seal{position:absolute;z-index:5;top:47%;left:50%;transform:translate(-50%,-50%);font-size:30px;transition:opacity .3s}.envelope.open .seal{opacity:0}.letter-paper{display:none;background:linear-gradient(#fffaf0,#f7e9d9);color:#49364b;text-align:left;padding:24px 21px;border-radius:8px;box-shadow:0 15px 50px #0006;max-height:65svh;overflow:auto;font: .96rem/1.75 Georgia,serif;white-space:pre-line}.letter-paper.show{display:block;animation:fade .5s}.letter-paper h3{text-align:center;color:#79508d}.close-row{margin-top:12px}.endline{font-size:clamp(1.5rem,5vw,2.5rem);color:#f7d7ff;line-height:1.4}.footer{font:12px system-ui;color:#cbb9da;margin-top:26px}
+@media(max-width:520px){.memory-grid{gap:9px}.memory p{font-size:.78rem}.screen{padding-left:14px;padding-right:14px}.letter-paper{font-size:.9rem;padding:18px}}
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"><span class="spark" style="left:8%;top:18%">✦</span><span class="spark" style="left:88%;top:14%;animation-delay:1s">✧</span><span class="spark" style="left:14%;top:78%;animation-delay:2s">♡</span><span class="spark" style="left:83%;top:75%;animation-delay:3s">✦</span></div>
+<div class="top-controls"><button class="mini" id="musicToggle">♫ Music: ON</button><button class="mini" id="soundToggle">✧ Sounds: ON</button></div>
+
+<section class="screen active" id="s0"><div class="content">
+<div class="eyebrow">1 January · 2027</div><h1 class="title">For My Trishala ❤️</h1>
+<p class="sub">A little world of love, memories &amp; beautiful moments...</p>
+<p class="small">Made with all my heart. ♡</p>
+<button class="btn" id="enter">Enter My Little World ♡</button>
+</div></section>
+
+<section class="screen" id="s1"><button class="btn ghost back" data-back>← Back</button><div class="content">
+<div class="eyebrow">A little something for you</div><h2 class="title">Trace the Heart ♡</h2>
+<p class="sub">Follow the glowing heart outline with your finger. Complete the whole heart to continue. 💜</p>
+<canvas id="traceCanvas" width="600" height="600" aria-label="Trace the heart outline"></canvas>
+<p class="trace-note" id="traceStatus">Start anywhere on the heart and trace the complete outline.</p>
+<button class="btn ghost" id="retry">Try Again</button>
+</div></section>
+
+<section class="screen" id="s2"><button class="btn ghost back" data-back>← Back</button><canvas class="fireworks" id="fireworksCanvas" aria-hidden="true"></canvas><div class="content">
+<div class="eyebrow">A brand new chapter</div><h2 class="title">Happy New Year 2027! 🎆</h2>
+<p class="sub">2026 ki shuruaat bhale hi aapke saath nahi hui thi, lekin 2026 mein aapko jaanne ka mauka mila... aur ye mere liye bahut special raha. Ab 2027 ki har khoobsurat yaad hum saath milkar banayenge. Let's make this year special together! ✨</p>
+<button class="btn" data-next="3">Our Memories ♡</button>
+</div></section>
+
+<section class="screen" id="s3"><button class="btn ghost back" data-back>← Back</button><div class="content">
+<div class="eyebrow">Little moments, forever memories</div><h2 class="title">Our Memories 📸</h2>
+<div class="memory-grid">
+<article class="memory"><img src="m1.jpg" alt="Our first date memory"><time>2 July 2026</time><p>Saal ki shuruaat toh nahi hui thi aapke saath, par hamari pehli date zaroor saath hui thi... ❤️ Sirf hum dono ka apna little world tha ye. 🥹</p></article>
+<article class="memory"><img src="m2.jpg" alt="Beautiful eyes"><p>Bas aapki in aankhon ne hi mera poora year special bana diya... Inhe dekhkar har baar kuch alag hi feel hota hai. 🥹❤️</p></article>
+<article class="memory"><img src="m3.jpg" alt="A cute memory"><p>Inhe dekhne ke baad toh bas... kuch kuch hota hai! 🙈❤️ Aapki cuteness ka koi jawab nahi.</p></article>
+<article class="memory"><img src="m4.jpg" alt="A favourite look"><p>Yahi dashing attitude sabse zyada pasand aata hai aapka... Ek alag hi charm hai aapmein! 😎💜</p></article>
+<article class="memory"><img src="m5.jpg" alt="A memory together"><p>Ab bas aapke saath aise hi bohot saari beautiful memories banani hain... Iss saal bhi aur aane wale har saal mein! ♾️❤️</p></article>
+<article class="memory"><img src="m6.jpg" alt="More memories"><p>Bas aapke saath aise hi aur moments jeene hain... More memories, more smiles and more beautiful days together. 🥹✨</p></article>
+</div><button class="btn" data-next="4">A Letter For You 💌</button>
+</div></section>
+
+<section class="screen" id="s4"><button class="btn ghost back" data-back>← Back</button><div class="content">
+<div class="eyebrow">Something from my heart</div><h2 class="title">Letter From My Heart 💌</h2>
+<p class="sub">Tap the envelope to open it. ♡</p>
+<div class="letter-wrap">
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the letter">
+<div class="env-body"></div><div class="env-letter">A little letter, written with all my heart... 💜</div><div class="env-flap"></div><div class="seal">❤️</div>
+</div>
+<div class="letter-paper" id="letterPaper" role="button" tabindex="0" aria-label="Letter is open; scroll to read"><h3>To My Favourite Person, My Trishala... ❤️🫀</h3>Umm... toh shuruaat karte hain. 🥹💜
+
+2026 ki shuruaat bhale hi hamari life saath mein nahi hui thi, lekin mujhe aapko jaanne ka mauka zaroor mila. Tab main aapko itne achhe se nahi jaanta tha, lekin hamari shuruaat ek-doosre ko jaanne se hi hui thi. Dheere-dheere main aapko jaanne laga aur aap mujhe... aur pata hi nahi chala kab aap meri life ka itna special part ban gayi. 🥹❤️
+
+Saal ki shuruaat toh achhi thi, lekin kuch months baad sab kuch badalne laga. Life ke kuch lowest phases aaye, lekin aapne tab bhi mujhe apna samajhkar apni har baat batayi. Shayad maine bhi kabhi expect nahi kiya tha ki aap mujh par itna trust karoge aur apni feelings mere saath share karoge. 🥺
+
+Aur maine bhi bas yahi socha tha ki situation chahe kaisi bhi ho, main aapke saath rahunga. Aur raha bhi... ❤️ Aapko aur achhe se jaana, samjha aur jab aapko uss situation mein dekha toh sach mein achha nahi lagta tha. Main aapko waise nahi dekh sakta tha, isiliye aapko uss phase se bahar nikalne mein jitni ho sake utni koshish ki. Time zaroor laga, lekin dheere-dheere cheezein better hone lagi. 🫂💗
+
+Aise hi hamara half year nikal gaya. Main aapko kaafi achhe se jaan chuka tha, poori tarah toh shayad abhi bhi nahi, kyunki aapko jaanne ke liye toh poori life bhi kam pad jaayegi. 🙈❤️ Lekin aapko khush dekhkar, aapke face par woh smile dekhkar mujhe bhi andar se bohot khushi hoti thi. Aapka mere saath freely rehna, comfortable feel karna aur apni har chhoti-badi baat share karna... mujhe sab kuch bohot pasand aane laga tha. 🥹💜
+
+Aur fir aaya woh din... 19 June! 🥹❤️
+
+Jis din aapne mujhe apna banaya. Kabhi socha nahi tha ki aisa kuch hoga, lekin main bohot khush tha. Kyunki sach bataun toh mera bhi aap par ek secret crush tha. 🙈❤️ Bas kabhi batane ki himmat hi nahi hui. Aap pasand toh aane lagi thi yaar, lekin samajh hi nahi aa raha tha ki iss feeling ko kya kehte hain. Innocent tha na main... ya fir aisa kahun ki thoda gawar tha! 😂😭
+
+Lekin jo bhi tha, uss date ne mere poore saal ka sabse best day bana diya. Woh din mere liye hamesha special rahega. Aisi date hai jise main kabhi nahi bhool sakta. 🥹🫀
+
+Aur jis din aapse face to face mila na... uss din pata chala ki yaar, aap pictures se bhi kitni zyada sundar real life mein lagti ho! 😭❤️ Filter laga kar bhi utni khoobsurat nahi lagogi jitni naturally lagti ho. Aapko dekhkar andar hi andar ek alag hi romantic feeling aa jaati hai aur apne aap face par smile aa jaati hai. 🙈💗
+
+Jaise-jaise hum saath rehne lage aur ek-doosre ko aur jaanne lage, waise-waise mujhe aur achha lagne laga. Aapka mere saath comfortable hona, mere paas safe feel karna... ye sab mere liye bohot matter karta hai. Dil se achha lagta hai jab sochta hoon ki shayad main apni chhoti si bacchiiii ko achhe se treat kar raha hoon. 🥹🫂
+
+Main bhi toh yahi chahta tha ki aap mere saath hamesha comfortable raho, apni har baat bina soche share kar sako aur kabhi bhi ye feel na karo ki aapko kuch chhupana hai. ❤️
+
+Kabhi-kabhi lagta hai jaise meri life ke saare dreams dheere-dheere pure ho rahe hain. Time zaroor lag raha hai, lekin sab kuch apne time par achha hota ja raha hai. Aur un sabhi moments mein aapka mere saath hona unhe aur bhi special bana deta hai. ♾️💜
+
+Haan, main maanta hoon ki jaise-jaise humne saath mein time spend kiya, kabhi-kabhi maine aapko hurt bhi kiya, rulaya bhi... aur uska mujhe sach mein bura lagta hai. Mera kabhi intention nahi tha ki main aapko hurt karun ya aapki aankhon mein aansu laun. Main aapse bohot zyada pyaar karta hoon yaar. ❤️🥺 Aur aage bhi meri poori koshish rahegi ki aapko samjhun, aapki feelings ki respect karun aur apni galtiyon ko improve karun.
+
+Maanta hoon hamari ladaaiyan hui, nok-jhok hui aur kabhi-kabhi chhoti-chhoti baaton par kalesh bhi hua. 😂❤️ Lekin ek baat yaad hai? Aap pehle kaha karte the na ki aap kalesh hi nahi karte aur karoge bhi nahi!
+
+Pehle main bhi isiliye kalesh nahi karta tha kyunki darr lagta tha ki mere kuch bolne se ya kisi baat par ladaai hone se kahin hum alag na ho jaayein, kahin kisi reason se door na ho jaayein. 🥺
+
+Lekin dheere-dheere woh tension kam ho gayi. Mujhe samajh aane laga ki hum ek-doosre ko samajhne ki koshish kar sakte hain, baatein suljha sakte hain aur ek-doosre ka saath de sakte hain. Ab shayad isi wajah se mere bhi thode nakhre badh gaye hain. 😭😂
+
+Lekin kya karun... aapka hi toh chhotusaaa bacchaaaaa hoon na! Mummaaaaaaaaaahhhhhh! 🙈❤️🫀
+
+Aur dekho na... saal aapke saath shuru nahi hua tha, lekin khatam zaroor aapke saath ho raha hai. Itni saari memories ke saath. 🥹💜 Aur ab hum ek naye saal ki shuruaat saath mein karenge, bohot saari nayi memories, naye moments aur dher saari smiles ke saath. ✨
+
+Ab toh bas aane wali life mein aapke saath bohot saare beautiful moments jeene hain. Aapko hamesha khush dekhna chahta hoon aur main apni taraf se poori koshish karunga ki aapko khush rakh sakun. Aapki smile mere liye bohot special hai, meri bacchiiii! 🥹❤️
+
+Mujhe umeed hai ki naye saal ki shuruaat bhi hamari bohot achhi hogi aur aage bhi hum ek-doosre ko samajhte hue, support karte hue aur saath mein grow karte hue bohot saari khoobsurat memories banayenge. ♾️💗
+
+<b>Once again, Happy New Year 2027, Meriiii Bacchiiiiii! 🎆💜</b>
+
+Thank you meri life mein aane ke liye, mujh par trust karne ke liye aur meri life ko itna special banane ke liye. 🥹❤️
+
+<b>I love you so much! ❤️🫀</b>
+
+Hamesha aapka...
+
+<b>Aapka chhotusaaa bacchaaaaa 🥹❤️</b></div>
+<div class="close-row"><button class="btn ghost" id="replayLetter">Replay Envelope</button><button class="btn ghost" id="closeLetter">Close Letter</button></div>
+</div><button class="btn" data-next="5">One Last Thing… ✨</button>
+</div></section>
+
+<section class="screen" id="s5"><button class="btn ghost back" data-back>← Back</button><div class="content">
+<div class="eyebrow">And just like that…</div><h2 class="title">A New Chapter Begins ✨💜</h2>
+<p class="sub">Pata nahi 2027 hamare liye kitni saari memories lekar aayega, kitni baar hum hasenge, kitni nok-jhok hogi aur kitne beautiful moments saath jeeyenge…</p>
+<p class="sub">Bas itna chahta hoon ki aane wale har din mein hum ek-doosre ko aur achhe se samjhein, ek-doosre ka saath dein aur apni little world ko aur beautiful banayein. 🥹❤️</p>
+<p class="sub">Thank you for being a beautiful part of my 2026.</p>
+<p class="sub">Here's to more memories, more smiles and countless little moments together. ♾️</p>
+<p class="sub">No matter how many new chapters life brings…<br>I hope we keep writing them together. ❤️</p>
+<div class="endline">Our New Chapter Begins Here… ♾️💜</div>
+<h2 class="title" style="font-size:clamp(1.6rem,5vw,2.5rem)">Happy New Year, Meriiii Bacchiiiiii! 🎆🫀</h2>
+<p class="footer">Made with all my heart. ♡</p>
+</div></section>
+
+<audio id="bgMusic" src="music.mp3" loop preload="auto"></audio>
+<audio id="fireworkSound" src="fireworks.mp3" preload="auto"></audio>
+<audio id="chimeSound" src="chime.mp3" preload="auto"></audio>
+<audio id="letterSound" src="letter.mp3" preload="auto"></audio>
+<script>
+const screens=[...document.querySelectorAll('.screen')];
+let current=0,musicOn=true,soundsOn=true,started=false;
+const bg=document.getElementById('bgMusic'),
+ fireSound=document.getElementById('fireworkSound'),
+ chime=document.getElementById('chimeSound'),
+ letterSound=document.getElementById('letterSound');
+let effectTimers=new Map();
+function stopEffect(a){
+  const timer=effectTimers.get(a);
+  if(timer) clearTimeout(timer);
+  effectTimers.delete(a);
+  a.pause(); a.currentTime=0;
+}
+function playEffect(a,duration){
+  if(!soundsOn)return;
+  stopEffect(a);
+  a.currentTime=0;
+  a.play().catch(()=>{});
+  if(duration) effectTimers.set(a,setTimeout(()=>stopEffect(a),duration));
+}
+function show(n){
+  if(current===2 && n!==2) stopFireworks();
+  screens[current].classList.remove('active');
+  current=n;
+  screens[current].classList.add('active');
+  if(n===2){playEffect(chime,2200);startFireworks();playEffect(fireSound,5200);}
+  if(n===1)resetTrace();
+  if(n!==4){
+    document.getElementById('letterPaper').classList.remove('show');
+    document.getElementById('envelope').classList.remove('open');
+    stopEffect(letterSound);
+  }
+}
+function startMusic(){
+  if(started)return;
+  started=true;
+  if(musicOn)bg.play().catch(()=>{});
+}
+document.getElementById('enter').addEventListener('click',()=>{startMusic();show(1)});
+document.querySelectorAll('[data-back]').forEach(b=>b.addEventListener('click',()=>show(Math.max(0,current-1))));
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>show(Number(b.dataset.next))));
+document.getElementById('musicToggle').addEventListener('click',()=>{
+  musicOn=!musicOn;
+  document.getElementById('musicToggle').textContent='♫ Music: '+(musicOn?'ON':'OFF');
+  if(musicOn&&started)bg.play().catch(()=>{});else bg.pause();
+});
+document.getElementById('soundToggle').addEventListener('click',()=>{
+  soundsOn=!soundsOn;
+  document.getElementById('soundToggle').textContent='✧ Sounds: '+(soundsOn?'ON':'OFF');
+  if(!soundsOn)[fireSound,chime,letterSound].forEach(stopEffect);
+});
+
+/* Timed, multi-burst fireworks. Each burst expands into individual glowing particles. */
+const fwCanvas=document.getElementById('fireworksCanvas');
+const fwCtx=fwCanvas.getContext('2d');
+let fwFrame=0,fwRunning=false,fwParticles=[],fwStart=0,fwLastBurst=0;
+const fwColors=['#ffe6a6','#ffd0f0','#cda8ff','#9eeaff','#ff9cbb','#fff5ff'];
+function resizeFireworks(){
+  const dpr=Math.min(window.devicePixelRatio||1,2);
+  fwCanvas.width=Math.floor(innerWidth*dpr);
+  fwCanvas.height=Math.floor(innerHeight*dpr);
+  fwCtx.setTransform(dpr,0,0,dpr,0,0);
+}
+window.addEventListener('resize',resizeFireworks);resizeFireworks();
+function burstAt(x,y){
+  const count=64, color=fwColors[Math.floor(Math.random()*fwColors.length)];
+  for(let i=0;i<count;i++){
+    const angle=(Math.PI*2*i/count)+(Math.random()-.5)*.08;
+    const speed=1.5+Math.random()*3.5;
+    fwParticles.push({x,y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,
+      life:0,max:55+Math.random()*25,size:1.2+Math.random()*2.1,color});
+  }
+}
+function fireworksLoop(t){
+  if(!fwRunning)return;
+  fwCtx.clearRect(0,0,innerWidth,innerHeight);
+  if(t-fwLastBurst>650){
+    const spots=[[.18,.27],[.78,.24],[.52,.17],[.34,.48],[.84,.52]];
+    const p=spots[Math.floor(Math.random()*spots.length)];
+    burstAt(innerWidth*p[0],innerHeight*p[1]);fwLastBurst=t;
+  }
+  fwParticles=fwParticles.filter(p=>p.life<p.max);
+  for(const p of fwParticles){
+    p.life++;p.x+=p.vx;p.y+=p.vy;p.vy+=.018;p.vx*=.992;p.vy*=.992;
+    const alpha=1-p.life/p.max;
+    fwCtx.globalAlpha=alpha;
+    fwCtx.fillStyle=p.color;
+    fwCtx.shadowBlur=12;fwCtx.shadowColor=p.color;
+    fwCtx.beginPath();fwCtx.arc(p.x,p.y,p.size,0,Math.PI*2);fwCtx.fill();
+  }
+  fwCtx.globalAlpha=1;fwCtx.shadowBlur=0;
+  if(t-fwStart<5200){fwFrame=requestAnimationFrame(fireworksLoop);}
+  else stopFireworks();
+}
+function startFireworks(){
+  stopFireworks();fwRunning=true;fwParticles=[];fwStart=performance.now();fwLastBurst=0;
+  fwFrame=requestAnimationFrame(fireworksLoop);
+}
+function stopFireworks(){
+  fwRunning=false;
+  if(fwFrame)cancelAnimationFrame(fwFrame);
+  fwFrame=0;fwParticles=[];
+  if(fwCtx)fwCtx.clearRect(0,0,innerWidth,innerHeight);
+  stopEffect(fireSound);
+}
+
+const env=document.getElementById('envelope'),paper=document.getElementById('letterPaper');
+let letterTimer=0;
+function openLetter(){
+  if(env.classList.contains('open'))return;
+  env.classList.add('open');
+  playEffect(letterSound,5000);
+  clearTimeout(letterTimer);
+  letterTimer=setTimeout(()=>paper.classList.add('show'),850);
+}
+env.addEventListener('click',openLetter);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+function closeLetter(){
+  clearTimeout(letterTimer);paper.classList.remove('show');env.classList.remove('open');
+  stopEffect(letterSound);
+}
+document.getElementById('closeLetter').addEventListener('click',closeLetter);
+document.getElementById('replayLetter').addEventListener('click',()=>{closeLetter();setTimeout(openLetter,250);});
+
+/* Heart tracing: require near-complete outline coverage and a connected, continuous stroke. */
+const canvas=document.getElementById('traceCanvas'),ctx=canvas.getContext('2d'),status=document.getElementById('traceStatus');
+const N=420,target=[];
+for(let i=0;i<N;i++){
+  let t=2*Math.PI*i/N;
+  let x=300+190*Math.pow(Math.sin(t),3);
+  let y=300-(150*Math.cos(t)-60*Math.cos(2*t)-25*Math.cos(3*t)-10*Math.cos(4*t));
+  target.push({x,y});
+}
+let covered=new Set(),drawing=false,last=null,done=false,strokeStarted=false,strokeLength=0;
+function drawGuide(){
+  ctx.clearRect(0,0,600,600);ctx.beginPath();
+  target.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));
+  ctx.closePath();ctx.strokeStyle='rgba(236,207,255,.45)';ctx.lineWidth=7;
+  ctx.setLineDash([7,12]);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='#e7c4ff';ctx.lineWidth=2;ctx.stroke();
+}
+function resetTrace(){
+  covered.clear();drawing=false;last=null;done=false;strokeStarted=false;strokeLength=0;
+  drawGuide();status.textContent='Start anywhere on the heart and trace the complete outline.';
+}
+function nearestIndex(x,y){
+  let best=-1,dmin=1e9;
+  target.forEach((p,i)=>{let d=(p.x-x)**2+(p.y-y)**2;if(d<dmin){dmin=d;best=i;}});
+  return dmin<34*34?best:-1;
+}
+function markSegment(a,b){
+  const dist=Math.hypot(b.x-a.x,b.y-a.y),steps=Math.max(1,Math.ceil(dist/3));
+  for(let s=0;s<=steps;s++){
+    let x=a.x+(b.x-a.x)*s/steps,y=a.y+(b.y-a.y)*s/steps;
+    let idx=nearestIndex(x,y);
+    if(idx>=0)for(let k=-1;k<=1;k++)covered.add((idx+k+N)%N);
+  }
+}
+function pointerPos(e){
+  let r=canvas.getBoundingClientRect();
+  return{x:(e.clientX-r.left)*600/r.width,y:(e.clientY-r.top)*600/r.height};
+}
+function drawUser(a,b){
+  ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);
+  ctx.strokeStyle='#ffdcff';ctx.lineWidth=12;ctx.lineCap='round';
+  ctx.shadowColor='#e4aaff';ctx.shadowBlur=15;ctx.stroke();ctx.shadowBlur=0;
+}
+function checkTrace(){
+  const percent=covered.size/N;
+  status.textContent='Heart traced: '+Math.round(percent*100)+'%';
+  // A real tracing needs high outline coverage and substantial movement along the guide.
+  if(percent>=.94 && strokeLength>=900){
+    done=true;drawing=false;
+    status.textContent='Beautiful! Complete heart! 💜';
+    playEffect(chime,2200);
+    setTimeout(()=>show(2),850);
+  }
+}
+canvas.addEventListener('pointerdown',e=>{
+  if(done)return;
+  drawing=true;canvas.setPointerCapture(e.pointerId);last=pointerPos(e);
+  let idx=nearestIndex(last.x,last.y);
+  if(idx>=0){covered.add(idx);strokeStarted=true;}
+});
+canvas.addEventListener('pointermove',e=>{
+  if(!drawing||done)return;
+  let p=pointerPos(e);markSegment(last,p);drawUser(last,p);
+  let idx=nearestIndex(p.x,p.y);
+  if(idx>=0&&strokeStarted)strokeLength+=Math.hypot(p.x-last.x,p.y-last.y);
+  last=p;checkTrace();
+});
+function stopDraw(){drawing=false;last=null;}
+canvas.addEventListener('pointerup',stopDraw);
+canvas.addEventListener('pointercancel',stopDraw);
+document.getElementById('retry').addEventListener('click',resetTrace);
+drawGuide();
+</script>
+</body></html>
